@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>c0deandsens — Admin (Training)</title>
+    <style>
+      :root {
+        --bg1: #061021;
+        --bg2: #071827;
+        --card: #071726;
+        --accent: #00c3a6;
+        --muted: #98a8b3;
+        --glass: rgba(255, 255, 255, 0.04);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, Arial, sans-serif;
+        min-height: 100vh;
+        background: linear-gradient(180deg, var(--bg1), var(--bg2));
+        color: #e6f3f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 28px;
+      }
+
+      /* wrapper */
+      .frame {
+        width: 980px;
+        max-width: 100%;
+        display: grid;
+        grid-template-columns: 420px 1fr;
+        gap: 20px;
+        align-items: start;
+      }
+
+      /* left: login area */
+      .panel {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        min-height: 320px;
+      }
+
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .logo {
+        width: 52px;
+        height: 52px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #00c3a6, #3bd6b6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #042526;
+        font-weight: 800;
+        font-size: 18px;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0 0 6px 0;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+
+      label {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        margin-top: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        background: transparent;
+        color: inherit;
+        font-size: 15px;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: none;
+        background: var(--accent);
+        color: #042526;
+        font-weight: 800;
+        cursor: pointer;
+        margin-top: 14px;
+        width: 100%;
+      }
+
+      .hint {
+        margin-top: 12px;
+        padding: 10px;
+        border-radius: 8px;
+        background: rgba(255, 200, 140, 0.04);
+        color: #ffd9b6;
+        font-size: 13px;
+      }
+
+      /* right: preview / dashboard */
+      .right {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      }
+
+      .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand-small {
+        font-weight: 800;
+        color: var(--accent);
+      }
+      .dash-title {
+        font-size: 16px;
+        margin: 0;
+        color: #e6f3f0;
+      }
+
+      .user-row {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        margin-top: 14px;
+      }
+      .user-avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #ffd89b, #ffb06b);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #4a2b00;
+        font-weight: 800;
+      }
+      .user-info {
+        flex: 1;
+      }
+      .label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .value {
+        font-size: 20px;
+        font-weight: 800;
+        margin-top: 6px;
+      }
+
+      .warn {
+        margin-top: 12px;
+        padding: 10px;
+        border-radius: 8px;
+        background: rgba(255, 80, 80, 0.04);
+        color: #ffd6d6;
+        font-size: 13px;
+      }
+
+      /* small table */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+        font-size: 14px;
+      }
+      th,
+      td {
+        padding: 8px 6px;
+        text-align: left;
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.03);
+        color: #dbeef0;
+      }
+      th {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .note-small {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* success indicator */
+      .ok {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(0, 255, 170, 0.12);
+        color: #00d39a;
+        font-weight: 700;
+        margin-left: 8px;
+      }
+
+      /* responsive */
+      @media (max-width: 960px) {
+        .frame {
+          grid-template-columns: 1fr;
+          align-items: stretch;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame" id="app">
+      <!-- LEFT: login panel (visible initially) -->
+      <div class="panel" id="loginPanel" aria-live="polite">
+        <div class="brand">
+          <div class="logo">C&S</div>
+          <div>
+            <h1>CodeAndSens — Admin Login (Training)</h1>
+            <div class="muted">
+              Local training demo — do not use in production
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label for="u">Username</label>
+          <input id="u" type="text" autocomplete="off" />
+
+          <label for="p">Password</label>
+          <input id="p" type="password" autocomplete="off" />
+
+          <button class="btn" id="loginBtn">Sign in</button>
+
+          <div class="hint">
+            Trainer note: this demo intentionally includes weak/default
+            credentials
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: preview / dashboard area (dashboard hidden until login) -->
+      <div class="right">
+        <!-- simple info card (always visible) -->
+        <div class="card">
+          <div class="dashboard-header">
+            <div>
+              <div class="brand-small">c0deandsens</div>
+              <div class="dash-title">Training — Admin Demo</div>
+            </div>
+            <div class="note-small">
+              Status: <span id="statusTag">Not signed in</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 12px" class="note-small">
+            This pane shows the live dashboard preview. In the exercise,
+            students should <em>not</em> be given this page's URL — they must
+            find the username via OSINT after the instructor logs in.
+          </div>
+        </div>
+
+        <!-- dashboard card (populated after login) -->
+        <div
+          class="card"
+          id="dashboardCard"
+          style="display: none"
+          aria-hidden="true"
+        >
+          <div class="dashboard-header">
+            <div>
+              <div class="brand-small">c0deandsens admin</div>
+              <div class="dash-title">User overview</div>
+            </div>
+            <div class="note-small">Environment: training sandbox</div>
+          </div>
+
+          <div class="user-row">
+            <div class="user-avatar">W</div>
+            <div class="user-info">
+              <div class="label">Dashboard username</div>
+              <div class="value" id="dashUsername">—</div>
+              <div class="note-small">
+                No external links shown — students must use OSINT to find public
+                profiles.
+              </div>
+            </div>
+          </div>
+
+          <div class="warn" style="display: none" id="warnBlock">
+            Default credentials were used to access this account. This
+            demonstrates why default/weak passwords are a serious security risk.
+          </div>
+
+          <table aria-hidden="false">
+            <thead>
+              <tr>
+                <th>Last activity</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Recent uploads</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>Contact</td>
+                <td>promo@c0deandsens-willsupport25.codeandsens.com</td>
+              </tr>
+              <tr>
+                <td>Profile mentions</td>
+                <td>public</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="margin-top: 12px" class="note-small">
+            Trainer action: after showing the dashboard, ask learners to run the
+            Google dork <code>site:youtube.com "wbdz-mf7jc"</code> to find
+            public accounts.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /*
+  Simple in-page "auth" for demo:
+  - Accepts only admin/admin
+  - On success shows dashboard with username 'wbdz-mf7jc'
+  - Shows warning about default credentials
+*/
+      const loginBtn = document.getElementById("loginBtn");
+      const userIn = document.getElementById("u");
+      const passIn = document.getElementById("p");
+      const statusTag = document.getElementById("statusTag");
+      const dashboardCard = document.getElementById("dashboardCard");
+      const dashUsername = document.getElementById("dashUsername");
+      const warnBlock = document.getElementById("warnBlock");
+      const loginPanel = document.getElementById("loginPanel");
+
+      function showDashboard(username, usedDefault) {
+        dashUsername.textContent = username;
+        dashboardCard.style.display = "block";
+        dashboardCard.setAttribute("aria-hidden", "false");
+        statusTag.innerHTML = 'Signed in <span class="ok">OK</span>';
+        if (usedDefault) warnBlock.style.display = "block";
+        // scroll into view for small screens
+        dashboardCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      loginBtn.addEventListener("click", () => {
+        const u = (userIn.value || "").trim();
+        const p = (passIn.value || "").trim();
+
+        if (u === "admin" && p === "admin") {
+          // simulate a tiny delay
+          loginBtn.textContent = "Signing in…";
+          loginBtn.disabled = true;
+          setTimeout(() => {
+            loginBtn.textContent = "Sign in";
+            loginBtn.disabled = false;
+            // show dashboard with username wbdz-mf7jc
+            loginPanel.style.opacity = "0.6";
+            showDashboard("wbdz-mf7jc", true);
+          }, 800);
+        } else {
+          alert(
+            "Invalid credentials. Hint: default admin/admin is enabled for this exercise."
+          );
+          userIn.focus();
+        }
+      });
+
+      // optional: press Enter to login
+      [userIn, passIn].forEach((el) =>
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") loginBtn.click();
+        })
+      );
+    </script>
+  </body>
+</html>
